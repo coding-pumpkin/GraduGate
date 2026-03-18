@@ -9,29 +9,19 @@
     padding-top: 50px;
     padding-bottom: 50px;
 }
-#header{
-    background-color:#0D6EFD;
-    display: flex;
-    align-items: center;   
-    padding: 10px 20px;
-}
-#header #heading{
-    color: #ffffff;
-}
-#header #sub-heading{
-    color: #d5e6d7;
-    width: 10px;
+#navbar-brand {
+  padding-left: 20px; /* adds left margin so it isn’t stuck to edge */
 }
 
 #circle-box{
-  background-color: rgba(255, 255, 255, 0.15); /* Bootstrap warning-subtle */
-  border-radius: 50%;        /* rounded-circle */
-  display: flex;             
-  justify-content: center;   /* center horizontally */
-  align-items: center;       /* center vertically */
-  margin-right: 1rem;        /* me-3 */
-  width: 50px;
-  height: 50px;
+  background-color: rgba(255, 255, 255, 0.15); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  margin-left: 15px;
 }
 
 #canvas{
