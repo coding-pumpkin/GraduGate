@@ -3,12 +3,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <head>
-   <title>Register Page</title>
+   <title>Register Page - Student</title>
    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
    <link href="/static/style.css" rel="stylesheet">
    <style>
     #canvas{
-        height: 600px;
+        height: 1000px;
     }
     #form-body{
         margin-top: 25px;
@@ -36,25 +36,45 @@
           <div id="form-body">
             <h2 style="text-align: center;">Get Started!</h2>
             <p style="text-align: center;">Sign up to create your account.</p>
+            <form action="/student_register", method = 'post'>
             <div class="mb-3">
             <label for="Input1" class="form-label">Enter Username</label>
-            <input type="text" class="form-control" id="Input1" required>
+            <input type="text" class="form-control" id="Input1" name="username">
             </div>
             <div class="mb-3">
             <label for="Input2" class="form-label">Enter Email</label>
-            <input type="email" class="form-control" id="Input2" required>
+            <input type="email" class="form-control" id="Input2" name="email">
             </div>
             <div class="mb-3">
             <label for="Input3" class="form-label">Enter Password</label>
-            <input type="password" class="form-control" id="Input3" required>
+            <input type="password" class="form-control" id="Input3" name="pwd">
             </div>
             <div class="mb-3">
             <label for="Input4" class="form-label">Re-Enter Password</label>
-            <input type="password" class="form-control" id="Input4" required>
+            <input type="password" class="form-control" id="Input4" name="re_pwd">
             </div>
-            <div class="text-center">
+            <div class="mb-3">
+            <label for="Input5" class="form-label">Department</label>
+            <input type="text" class="form-control" id="Input5" name="department" placeholder="Engineering/ Management/ Medicine etc">  
+            </div>
+            <div class="mb-3">
+            <label for="Input6" class="form-label">CGPA</label>
+            <input type="text" class="form-control" id="Input6" name="cgpa" placeholder="CGPA so far">  
+            </div>
+            <div class="mb-3">
+            <label for="Input7" class="form-label">Graduation Year</label>
+            <input type="text" class="form-control" id="Input7" name="graduation_year"> 
+            </div>
+            <div class="mb-3">
+            <label for="Input8" class="form-label">Upload Resume (only pdfs)</label>
+            <input type="file" class="form-control" id= "Input8" name="resume" accept=".pdf,.jpg,.png"> 
+            </div>
+            <br>
+            <div>
                 <input type="submit" class="btn btn-primary btn-lg w-100" value="Sign Up"> <br><br>
-                Already have an account? <a href="login.html">Login Now!</a>
+                Already have an account? <a href="/student_login">Login Now!</a>
+            </div>
+            </form>
             </div>
        </div>
     </div>

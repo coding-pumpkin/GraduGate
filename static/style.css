@@ -40,3 +40,12 @@
     border-radius: 5px;
     padding: 1px; 
 }
+
+.headings{
+   
+    font-size: x-large;
+    font-weight: bold;
+    margin: 10px;
+    padding: 5px;
+    margin-top: 20px;
+}

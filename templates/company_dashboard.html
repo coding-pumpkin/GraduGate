@@ -42,10 +42,38 @@
     <div id="main"> 
         <div id="canvas">
             <nav class="navbar navbar-light" style="background-color: rgba(13, 109, 253, 0.803); border: 2px; border-radius: 25px;">
-                <a class="navbar-brand" href="#" style="font-size: large; font-weight: bold; color: white; padding-left: 20px;">Welcome Organiser!</a>
+                <a class="navbar-brand" href="#" style="font-size: x-large; font-weight: bold; color: white; padding-left: 20px;">Welcome {{company_name}}!</a>
             </nav>
-    
-       </div>
+            <div id = "content">
+                <div class="headings">Upcoming Drives</div>
+                <div class="text-end my-2 mx-2">
+                    <a href="/create_drive" class="btn btn-primary">Create New Drive</a>
+                </div>
+                <table class="table text-center border">
+                    <thead>
+                        <tr>
+                        <th>Sr No</th>
+                        <th>Drive Name</th>
+                        <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for drive in all_drives %}
+                        <tr>
+                        <th>{{drive.id}}</th>
+                        <td>{{drive.job_title}}</td>
+                        <td>
+                            <a href="" class="btn btn-warning">Update</a>
+                            <a href="" class="btn btn-success">View Details</a>
+                            <a href="" class="btn btn-danger">Mark as Complete</a>
+                        </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    </table>
+                
+            </div>
+    </div>
     </div>
 </body>
 </html>
