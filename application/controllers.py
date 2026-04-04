@@ -44,7 +44,7 @@ def student_register():
         student_email = Student.query.filter_by(email=email).first()
         if password == re_pwd:
             if student_email or student_name:
-                return render_template("already_exists.html")
+                return render_template("already_exists_s.html")
             else:
                 if resume and resume.filename != '':
                     resume_filename = resume.filename
@@ -86,7 +86,7 @@ def company_register():
         company_email = Company.query.filter_by(email=email).first()
         if password == re_pwd:
             if company_email or company_name:
-                return render_template("already_exists.html")
+                return render_template("already_exists_c.html")
             else:
                 new_user = Company(username=username, email=email, password=password, description=description)
                 db.session.add(new_user)
@@ -100,8 +100,9 @@ def company_register():
 def company_dashboard(id):
     company = Company.query.get(id) 
     if company.status == 'approved':
-        all_drives = PlacementDrive.query.filter_by(company_id=id).all()    
-        return render_template("company_dashboard.html", company_name=company.username, all_drives=all_drives, id=id)
+        drives = PlacementDrive.query.filter(PlacementDrive.status.in_(["approved", "pending"])).filter_by(company_id=id).all()
+        closed_drives = PlacementDrive.query.filter_by(company_id=id, status='closed').all()
+        return render_template("company_dashboard.html", company_name=company.username, drives=drives, id=id, closed_drives=closed_drives)
     elif company.status == 'pending':
         return render_template("approval_pending.html")
     elif company.status == 'rejected':
@@ -182,3 +183,11 @@ def company_applications():
 def student_applications():
     pending_students = Student.query.filter_by(status='pending').all()
     return render_template("student_applications.html", pending_students=pending_students)
+
+@app.route("/drive_closed/<int:id>/<int:drive_id>", methods=['GET'])
+def drive_closed(id, drive_id):
+    drive = PlacementDrive.query.filter_by(id=drive_id).first()
+    drive.status = 'closed'
+    db.session.commit()
+    return render_template('drive_closed.html', id=id, drive_id=drive_id)
+
