@@ -152,3 +152,33 @@ def admin_login():
             return render_template("user_not_exist.html")
     return render_template('admin_login.html')
 
+@app.route("/registered_companies", methods=['GET'])
+def registered_companies():
+    approved_companies = Company.query.filter_by(status="approved").all()
+    return render_template("registered_companies.html", approved_companies=approved_companies)
+
+@app.route("/registered_students", methods=['GET'])
+def registered_students():
+    approved_students = Student.query.filter_by(status="approved").all()
+    return render_template("registered_students.html", approved_students=approved_students)
+
+@app.route("/ongoing_drives", methods=['GET'])
+def ongoing_drives():
+    approved_drives = PlacementDrive.query.filter_by(status="approved").all()
+    closed_drives = PlacementDrive.query.filter_by(status="closed").all()
+    return render_template("ongoing_drives.html", approved_drives=approved_drives, closed_drives=closed_drives)
+
+@app.route("/drive_applications", methods=['GET'])
+def drive_applications():
+    pending_drives = PlacementDrive.query.filter_by(status='pending').all()
+    return render_template("drive_applications.html", pending_drives=pending_drives)
+
+@app.route("/company_applications", methods=['GET'])
+def company_applications():
+    pending_companies = Company.query.filter_by(status='pending').all()
+    return render_template("company_applications.html", pending_companies=pending_companies)
+
+@app.route("/student_applications", methods=['GET'])
+def student_applications():
+    pending_students = Student.query.filter_by(status='pending').all()
+    return render_template("student_applications.html", pending_students=pending_students)

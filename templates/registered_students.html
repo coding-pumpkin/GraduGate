@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+   <title>Registered Students</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <link href="/static/style.css" rel="stylesheet">
+   <style>
+    #canvas{
+        height: 600px;
+        width: 1200px
+    }
+    #form-body{
+        margin-top: 25px;
+        margin-bottom: 20px;
+    }
+   </style>
+</head>
+</head>
+<body id="body">
+    <nav class="navbar sticky-top navbar-light bg-primary">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <div id="circle-box">
+        <img src="\static\icons\graduation-cap.png" width="35" height="30" alt="">
+        </div>
+        <div class="ms-2">
+        <h4 class="text-white m-0">GraduGate</h4>
+        <small class="text-white-50 d-block" style="font-size: 70%;">
+            Your Gateway to Academic Excellence
+        </small>
+        </div>
+    </a>
+    <div class="d-flex align-items-center ms-auto">
+        <a class="text-white text-decoration-none me-4" href="/home">Logout</a>
+    </div>
+    </nav>
+
+    <div id="main"> 
+        <div id="canvas">
+            <nav class="navbar navbar-light" style="background-color: rgba(13, 109, 253, 0.803); border: 2px; border-radius: 25px;">
+                <a class="navbar-brand" href="#" style="font-size: x-large; font-weight: bold; color: white; padding-left: 20px;">Welcome Admin!</a>
+            </nav>
+            <div id = "content">
+                <div class="headings">Registered Students</div>
+                <div class="text-end my-2 mx-2">
+                    <a href="" class="btn btn-primary">Explore Insights</a>
+                </div>
+                <div style="position: absolute; left: 60px; top: 285px;">
+                <div class="d-flex align-items-center">
+                    <input class="form-control me-2" type="search" placeholder="Search Students">
+                    <button class="btn btn-outline-primary">Search</button>
+                </div>
+                </div>
+                <br>
+                <table class="table text-center border">
+                    <thead>
+                        <tr>
+                        <th>Id</th>
+                        <th>Student Name</th>
+                        <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in approved_students %}
+                        <tr>
+                        <th>{{student.id}}</th>
+                        <td>{{student.username}}</td>
+                        <td>
+                            <a href="" class="btn btn-success">View Details</a>
+                            <a href="" class="btn btn-danger">Blacklist</a>
+                        </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    </table>  
+            </div>
+    </div>
+    </div>
+</body>
+</html>
