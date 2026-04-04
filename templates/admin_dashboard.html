@@ -9,13 +9,14 @@
    <style>
     #canvas{
         height: 600px;
-        width: 1200px
+        width: 1000px
     }
     #form-body{
         margin-top: 25px;
         margin-bottom: 20px;
     }
    </style>
+   
 </head>
 </head>
 <body id="body">
@@ -32,22 +33,91 @@
         </div>
     </a>
     <div class="d-flex align-items-center ms-auto">
-        <input class="form-control me-2" type="search" placeholder="Search">
-        <button class="btn btn-outline-light me-4">Search</button>
-        <a class="text-white text-decoration-none me-3" href="#">Dashboard</a>
-        <a class="text-white text-decoration-none me-4" href="#">Logout</a>
+    
+        <a class="text-white text-decoration-none me-4" href="/home">Logout</a>
     </div>
     </nav>
 
     <div id="main"> 
         <div id="canvas">
             <nav class="navbar navbar-light" style="background-color: rgba(13, 109, 253, 0.803); border: 2px; border-radius: 25px;">
-                <a class="navbar-brand" href="#" style="font-size: x-large; font-weight: bold; color: white; padding-left: 20px;">Welcome {{company_name}}!</a>
+                <a class="navbar-brand" href="#" style="font-size: x-large; font-weight: bold; color: white; padding-left: 20px;">Welcome Admin!</a>
             </nav>
-            <div id = "content">
-                
+            <br>
+            <div id = "content" class="d-flex justify-content-center gap-4 flex-wrap">
+                <div class="stats-card">
+                <div class="card-content">
+                <div class="card-text">
+                    <h3>Total Students</h3>
+                    <p>{{students}}</p>
+                </div>
+                <div class="icon-container">
+                    <!-- Users Icon SVG -->
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                </div>
+            </div>
+             <!-- Total Drives Card -->
+            <div class="stats-card green">
+            <div class="card-content">
+                <div class="card-text">
+                <h3>Total Drives</h3>
+                <p>{{drives}}</p>
+                </div>
+                <div class="icon-container">
+                <!-- Briefcase Icon SVG -->
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+                </div>
+            </div>
+            </div>
+
+            <!-- Total Companies Card -->
+            <div class="stats-card purple">
+            <div class="card-content">
+                <div class="card-text">
+                <h3>Total Companies</h3>
+                <p>{{companies}}</p>
+                </div>
+                <div class="icon-container">
+                <!-- Building Icon SVG -->
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+                    <path d="M10 6h4"/>
+                    <path d="M10 10h4"/>
+                    <path d="M10 14h4"/>
+                    <path d="M10 18h4"/>
+                </svg>
+                </div>
             </div>
         </div>
+            </div>  
+            <br>
+            <nav class="navbar navbar-light" style="background-color: rgba(13, 109, 253, 0.803); border: 2px; border-radius: 25px;">
+                <a class="navbar-brand" href="#" style="font-size: x-large; font-weight: bold; color: white; padding-left: 20px;">Dashboard Navigation</a>
+            </nav>  
+            <br>
+            <br>
+            <div id = "content" class="d-flex justify-content-center gap-4 flex-wrap">
+            <a href="/registered_companies" class="btn btn-light d-flex align-items-center justify-content-center"  style="width: 260px; height: 75px; font-weight: bold; font-size: large;">Registered Companies</a>
+            <a href="/registered_students" class="btn btn-success d-flex align-items-center justify-content-center"  style="width: 260px; height: 75px; font-weight: bold; font-size: large;">Registered Students</a>
+            <a href="/ongoing_drives" class="btn btn-light d-flex align-items-center justify-content-center"  style="width: 260px; height: 75px; font-weight: bold; font-size: large;">Ongoing Drives</a>
+            </div>
+            <br>
+            <div id = "content" class="d-flex justify-content-center gap-4 flex-wrap">
+            <a href="/closed_drives" class="btn btn-success d-flex align-items-center justify-content-center"  style="width: 260px; height: 75px; font-weight: bold; font-size: large;">Closed Drives</a>
+            <a href="/company_applications" class="btn btn-light d-flex align-items-center justify-content-center"  style="width: 260px; height: 75px; font-weight: bold; font-size: large;">Company Applications</a>
+            <a href="/student_applications" class="btn btn-success d-flex align-items-center justify-content-center"  style="width: 260px; height: 75px; font-weight: bold; font-size: large;">Student Applications</a>
+            </div>
     </div>
 </body>
 </html>

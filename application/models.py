@@ -1,7 +1,5 @@
 from .database import db # look for database file in the present folder
 from datetime import datetime
-from flask_login import UserMixin
-
 
 class Admin(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -9,7 +7,7 @@ class Admin(db.Model):
     password = db.Column(db.String(200), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
 
-class Company(db.Model, UserMixin):
+class Company(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
@@ -32,16 +30,13 @@ class Student(db.Model):
 
 class PlacementDrive(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    drive_name = db.Column(db.String(25), nullable=False)
     company_id = db.Column(db.Integer, db.ForeignKey('company.id'), nullable=False)
     job_title = db.Column(db.String(200), nullable=False)
     job_description = db.Column(db.Text, nullable=False)
     eligibility_criteria = db.Column(db.Text)
-    salary = db.Column(db.String(100))
     location = db.Column(db.String(200))
-    job_type = db.Column(db.String(50))  
-    allowed_departments = db.Column(db.String(500))
     application_deadline = db.Column(db.Date, nullable=False)
-    drive_date = db.Column(db.Date)
     status = db.Column(db.String(20), default='pending')  
     applications = db.relationship('Application', backref='drive', lazy=True)
 

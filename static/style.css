@@ -27,7 +27,7 @@
 #canvas{
     background-color: #ffffff;
     border-radius: 2%;
-    width:60%;
+    width:50%;
     height: 650px;
     margin: auto;
     padding: 15px;
@@ -48,4 +48,89 @@
     margin: 10px;
     padding: 5px;
     margin-top: 20px;
+}
+
+
+/* DASHBOARD CARD STYLINGS */
+.stats-card {
+    width: 300px;
+    border-radius: 15px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.stats-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-text h3 {
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.card-text p {
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.icon-container {
+    background-color: #eff6ff;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.icon {
+    width: 32px;
+    height: 32px;
+    color: #2563eb;
+}
+
+
+/* Blue theme for Students */
+.blue .card-text p {
+    color: #2563eb;
+}
+
+.blue .icon-container {
+    background-color: #eff6ff;
+}
+
+.blue .icon {
+    color: #2563eb;
+}
+
+/* Green theme for Drives */
+.green .card-text p {
+    color: #16a34a;
+}
+
+.green .icon-container {
+    background-color: #f0fdf4;
+}
+
+.green .icon {
+    color: #16a34a;
+}
+
+/* Purple theme for Companies */
+.purple .card-text p {
+    color: #9333ea;
+}
+
+.purple .icon-container {
+    background-color: #faf5ff;
+}
+
+.purple .icon {
+    color: #9333ea;
 }

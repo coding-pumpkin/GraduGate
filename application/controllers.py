@@ -4,9 +4,12 @@ from flask import Flask, render_template, redirect, url_for, request
 # from app import app circular import error
 from flask import current_app as app # this refers to app.py
 from .models import * # connection between controllers and our models file 
+from datetime import date # to convert string date to date
+ 
 
 
 @app.route("/")
+@app.route("/home")
 def home():
     return render_template("home.html")
 
@@ -96,7 +99,56 @@ def company_register():
 @app.route("/company_dashboard/<int:id>", methods=["GET"])
 def company_dashboard(id):
     company = Company.query.get(id) 
-    all_drives = PlacementDrive.query.filter_by(company_id=id).all()    
-    return render_template("company_dashboard.html", company_name=company.username, all_drives=all_drives)
+    if company.status == 'approved':
+        all_drives = PlacementDrive.query.filter_by(company_id=id).all()    
+        return render_template("company_dashboard.html", company_name=company.username, all_drives=all_drives, id=id)
+    elif company.status == 'pending':
+        return render_template("approval_pending.html")
+    elif company.status == 'rejected':
+        return render_template('approval_rejected.html')
 
+@app.route("/create_drive/<int:id>", methods=['GET', 'POST'])
+def create_drive(id):
+    if request.method =='POST':
+        drive_name = request.form.get("drive_name")
+        job_title = request.form.get("job_title")
+        job_description = request.form.get("description")
+        eligibility_criteria = request.form.get("criteria")
+        location = request.form.get("location") 
+        application_deadline = date.fromisoformat(request.form.get("deadline_date"))
+        new_drive = PlacementDrive(company_id=id, drive_name=drive_name, job_title=job_title, job_description=job_description, eligibility_criteria=eligibility_criteria, location=location, application_deadline=application_deadline )
+        db.session.add(new_drive)
+        db.session.commit()
+        return redirect(url_for('company_dashboard', id=id))
+    return render_template("create_drive.html", id=id)
+       
+@app.route("/view_drive/<int:id>/<int:drive_id>", methods=['GET', 'POST'])
+def view_drive(id, drive_id):
+    drive = PlacementDrive.query.filter_by(id=drive_id, company_id=id).first()
+    return render_template("view_drive.html", drive=drive, id=id)
+
+@app.route("/update_drive/<int:id>/<int:drive_id>", methods=['GET','POST'])
+def update_drive(id, drive_id):
+    drive = PlacementDrive.query.filter_by(id=drive_id, company_id=id).first()
+    applications = Application.query.filter_by(drive_id=drive_id).all()
+    return render_template("update_drive.html", applications=applications, drive=drive, id=id)
+
+@app.route("/admin_login", methods=['GET', 'POST'])
+def admin_login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        pwd = request.form.get('pwd')
+        user_is_admin = Admin.query.filter_by(username=username).first()
+        if user_is_admin:
+            if user_is_admin:
+                if user_is_admin.password == pwd:
+                    students = Student.query.filter_by(status="approved").count()
+                    drives = PlacementDrive.query.filter_by(status="approved").count()
+                    companies = Company.query.filter_by(status="approved").count()
+                    return render_template("admin_dashboard.html", students=students, drives=drives, companies=companies)
+                else:
+                    return render_template("incorrect_pass.html")
+        else:
+            return render_template("user_not_exist.html")
+    return render_template('admin_login.html')
 

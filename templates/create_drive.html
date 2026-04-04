@@ -33,43 +33,46 @@
     <div class="d-flex align-items-center ms-auto">
         <input class="form-control me-2" type="search" placeholder="Search">
         <button class="btn btn-outline-light me-4">Search</button>
-        <a class="text-white text-decoration-none me-3" href="#">Dashboard</a>
-        <a class="text-white text-decoration-none me-4" href="#">Logout</a>
+        <a class="text-white text-decoration-none me-3" href="{{ url_for('company_dashboard', id=id) }}">Dashboard</a>
+        <a class="text-white text-decoration-none me-4" href="/home">Logout</a>
     </div>
     </nav>
     <div id="main"> 
         <div id="canvas">
             <div id="form-body">
             <h2 style="text-align: center;">Create New Drive</h2><br>
+            <form action="{{ url_for('create_drive', id=id) }}" method="post">            
             <div class="mb-3">
             <label for="Input1" class="form-label">Drive Name</label>
-            <input type="text" class="form-control" id="Input1" required>
+            <input type="text" class="form-control" id="Input1" name="drive_name">
             </div>
             <div class="mb-3">
             <label for="Input2" class="form-label">Job Name</label>
-            <input type="text" class="form-control" id="Input2" required>
+            <input type="text" class="form-control" id="Input2" name="job_title">
             </div>
             <div class="mb-3">
             <label for="Input3" class="form-label">Job Description</label>
-            <textarea class="form-control" id="Input3" rows="5" placeholder="Please provide atleast 2 points about the job Description" required></textarea>
+            <textarea class="form-control" id="Input3" rows="5" placeholder="Please provide atleast 2 points about the job Description" name="description"></textarea>
             </div>
             <div class="mb-3">
             <label for="Input4" class="form-label">Eligibility Criteria</label>
-            <input type="text" class="form-control" id="Input4" required>
+            <input type="text" class="form-control" id="Input4" name="criteria">
+            </div>
+             <div class="mb-3">
+            <label for="Input6" class="form-label">Location</label>
+            <input type="text" class="form-control" id="Input6" name="location">
             </div>
             <div class="mb-3">
             <label for="Input5" class="form-label">Application Deadline Date</label>
-            <input type="date" class="form-control" id="Input5" required>
+            <input type="date" class="form-control" id="Input5" name="deadline_date">
             </div>
-            <div class="mb-3">
-            <label for="Input5" class="form-label">Application Deadline Time (Optional)</label>
-            <input type="time" class="form-control" id="Input5" >
             <br>
             </div>
             <div class="text-center">
                 <input type="submit" class="btn btn-primary" value="Save Drive">
             </div>
         </div>
+        </form>
     </div>
 </body>
 </html>

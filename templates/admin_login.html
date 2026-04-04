@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+   <title>Login Page - Company</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <link href="/static/style.css" rel="stylesheet">
+   <style>
+    #canvas{
+        height: 500px;
+    }
+    #form-body{
+        margin-top: 25px;
+        margin-bottom: 20px;
+    }
+   </style>
+</head>
+<body id="body">
+ <nav class="navbar sticky-top navbar-light bg-primary">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <div id="circle-box">
+        <img src="\static\icons\graduation-cap.png" width="35" height="30" alt="">
+        </div>
+        <div class="ms-2">
+        <h4 class="text-white m-0">GraduGate</h4>
+        <small class="text-white-50 d-block" style="font-size: 70%;">
+            Your Gateway to Academic Excellence
+        </small>
+        </div>
+    </a>
+    </nav>
+    <div id="main"> 
+        <div id="canvas">
+          <div id="form-body">
+            <h2 style="text-align: center;">Welcome Back Admin!</h2>
+            <p style="text-align: center;">Sign in to access your portal</p>
+            <form action="/admin_login" method="post">
+            <div class="mb-3">
+            <label for="Input1" class="form-label">Username</label>
+            <input type="text" class="form-control" id="Input1" name="username">
+            </div>
+            <div class="mb-3">
+            <label for="Input2" class="form-label">Password</label>
+            <input type="password" class="form-control" id="Input2" name="pwd">
+            </div>
+            <div class="text-center">
+                <input type="submit" class="btn btn-primary btn-lg w-100" value="Sign In"> <br> 
+            </div>
+                <br><br>
+            </form>
+            </div>
+       </div>
+    </div>
+</body>
+</html>
