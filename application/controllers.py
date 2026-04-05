@@ -5,7 +5,7 @@ from flask import Flask, render_template, redirect, url_for, request
 from flask import current_app as app # this refers to app.py
 from .models import * # connection between controllers and our models file 
 from datetime import date # to convert string date to date
- 
+from sqlalchemy import or_, cast, String
 
 
 @app.route("/")
@@ -20,9 +20,8 @@ def student_login():
         pwd = request.form.get('pwd')
         user_is_student = Student.query.filter_by(username=username).first()
         if user_is_student:
-            if user_is_student:
                 if user_is_student.password == pwd:
-                    return redirect(url_for(f"/home/{user_is_student.id}"))
+                    return redirect(url_for("student_dashboard", student_id=user_is_student.id))   
                 else:
                     return render_template("incorrect_pass.html")
         else:
@@ -39,19 +38,14 @@ def student_register():
         department = request.form.get("department")
         cgpa = request.form.get("cgpa")
         graduation_year = request.form.get("graduation_year")
-        resume = request.files.get("resume")
+        resume = request.form.get("resume")
         student_name = Student.query.filter_by(username=username).first()
         student_email = Student.query.filter_by(email=email).first()
         if password == re_pwd:
             if student_email or student_name:
                 return render_template("already_exists_s.html")
             else:
-                if resume and resume.filename != '':
-                    resume_filename = resume.filename
-                    resume_filename = f"{username}_{resume_filename}"
-                else:
-                    resume_filepath = None
-                new_user = Student(username=username, email=email, password=password, department=department, cgpa=cgpa, graduation_year=graduation_year, resume_filename = resume_filename)
+                new_user = Student(username=username, email=email, password=password, department=department, cgpa=cgpa, graduation_year=graduation_year, resume_filename = resume)
                 db.session.add(new_user)
                 db.session.commit()
                 return render_template("account_created.html")
@@ -191,3 +185,32 @@ def drive_closed(id, drive_id):
     db.session.commit()
     return render_template('drive_closed.html', id=id, drive_id=drive_id)
 
+@app.route('/search_drives/<int:id>', methods=['GET','POST'])
+def search_drives(id):
+    query = request.args.get('query')
+    search_filter = or_(
+    PlacementDrive.drive_name.ilike(f"%{query}%"),
+    cast(PlacementDrive.id, String).ilike(f"%{query}%"),
+    PlacementDrive.job_title.ilike(f"%{query}%"),
+    PlacementDrive.location.ilike(f"%{query}%"))
+    results = PlacementDrive.query.filter(PlacementDrive.company_id == id, search_filter).all()
+    return render_template('company_search_drives.html', id=id, results=results)
+
+@app.route("/student_dashboard/<int:student_id>", methods=["GET"])
+def student_dashboard(student_id):
+    student =Student.query.get(student_id) 
+    if student.status == 'active':
+        student = Student.query.filter_by(id=student_id).first()
+        companies = Company.query.filter(Company.status.in_(["approved", "pending"])).all()
+        applications = Application.query.filter(Application.status.in_(["applied"])).filter_by(id=student_id).all()
+        return render_template("student_dashboard.html", companies=companies, applications=applications, student=student)
+    elif student.status == 'pending':
+        return render_template("approval_pending.html")
+    elif student.status == 'rejected':
+        return render_template('approval_rejected.html')
+    
+@app.route("/view_company/<int:company_id>")
+def student_view_company(company_id):
+    company = Company.query.filter_by(id=company_id).first()
+    drives = PlacementDrive.query.filter_by(company_id=company_id).all()
+    return render_template('student_view_company.html', company = company, drives = drives)

@@ -32,8 +32,6 @@
         </div>
     </a>
     <div class="d-flex align-items-center ms-auto">
-        <input class="form-control me-2" type="search" placeholder="Search">
-        <button class="btn btn-outline-light me-4">Search</button>
         <a class="text-white text-decoration-none me-4" href="/home">Logout</a>
     </div>
     </nav>
@@ -48,6 +46,14 @@
                 <div class="text-end my-2 mx-2">
                     <a href="{{ url_for('create_drive', id=id) }}" class="btn btn-primary">Create New Drive</a>
                 </div>
+                <div style="position: absolute; left: 60px; top: 285px;">
+                    <form method="GET" action="{{ url_for('search_drives', id=id)}}" class="d-flex align-items-center">
+                    <input class="form-control me-2" type="text" placeholder="Search Drives" name="query">
+                    <button class="btn btn-outline-primary">Search</button>
+                    </form>
+                </div>
+                </div>
+                <br>
                 <table class="table text-center border">
                     <thead>
                         <tr>
