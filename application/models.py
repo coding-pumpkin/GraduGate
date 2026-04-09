@@ -24,8 +24,8 @@ class Student(db.Model):
     department = db.Column(db.String(100))
     cgpa = db.Column(db.Float)
     graduation_year = db.Column(db.Integer)
-    resume_filename = db.Column(db.String(200))
-    status = db.Column(db.String(20), default='active')  
+    resume = db.Column(db.String(200))
+    status = db.Column(db.String(20), default='pending')  
     applications = db.relationship('Application', backref='student', lazy=True)
 
 class PlacementDrive(db.Model):
@@ -46,6 +46,5 @@ class Application(db.Model):
     drive_id = db.Column(db.Integer, db.ForeignKey('placement_drive.id'), nullable=False)
     applied_at = db.Column(db.DateTime, default=datetime.now)
     status = db.Column(db.String(20), default='applied')  
-    cover_letter = db.Column(db.Text)
 
 

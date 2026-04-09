@@ -3,16 +3,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <head>
-   <title>Login Page</title>
+   <title>Home Page</title>
    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
    <link href="/static/style.css" rel="stylesheet">
    <style>
     #canvas{
-        height: 500px;
+        height: 600px;
+        width: 1000px
     }
     #form-body{
         margin-top: 25px;
         margin-bottom: 20px;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 88px);
+        padding: 1.5rem;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 64rem;
+    }
+
+    .intro {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .intro h2 {
+        font-size: 1.5rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .intro p {
+        color: #6b7280;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .card {
+        background: white;
+        border-radius: 0.5rem;
+        padding: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 2px solid rgba(166, 166, 166, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .card:hover {
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        border-color: #2563eb;
+    }
+
+    .card-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .icon-wrapper {
+        width: 4rem;
+        height: 4rem;
+        background-color: #dbeafe;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease;
+    }
+
+    .card:hover .icon-wrapper {
+        background-color: #2563eb;
+    }
+
+    .icon {
+        width: 2rem;
+        height: 2rem;
+        stroke: #2563eb;
+        transition: stroke 0.3s ease;
+    }
+
+    .card:hover .icon {
+        stroke: white;
+    }
+
+    .card h3 {
+        font-size: 1.25rem;
+        color: #111827;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .card p {
+        font-size: 0.875rem;
+        color: #6b7280;
+        line-height: 1.5;
     }
    </style>
 </head>
@@ -32,16 +144,67 @@
     </nav>
     <div id="main"> 
         <div id="canvas">
-          <a href="/student_login">
-                <button type="button" class="btn btn-primary">Student</button>
-          </a>
-          <a href="/company_login">
-                <button type="button" class="btn btn-primary">Company</button>
-          </a>
-          <a href="/admin_login">
-                <button type="button" class="btn btn-primary">Admin</button>
-          </a>
-       </div>
-    </div>
+          <div class="container">
+            <div class="intro">
+                <br>
+                <h2 style="font-weight: bold;">Welcome to GraduGate - Placement Portal Application</h2>
+                <br>
+                <p>A unified platform that simplifies the campus recruitment process. Students can explore and apply to opportunities, companies can manage drives, and administrators can oversee and regulate the entire system, ensuring a smooth and organized placement experience for everyone.</p>
+                <br>
+                <p style="font-weight: bold;">Select your role to continue!</p>
+                
+            </div>
+
+            <div class="grid">
+                <!-- Student Card -->
+                <a href="#" class="card">
+                    <div class="card-content">
+                        <div class="icon-wrapper">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Student</h3>
+                            <p>Access courses, assignments, and track your academic progress</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Company Card -->
+                <a href="#" class="card">
+                    <div class="card-content">
+                        <div class="icon-wrapper">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Company</h3>
+                            <p>Post opportunities and connect with talented students</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Admin Card -->
+                <a href="#" class="card">
+                    <div class="card-content">
+                        <div class="icon-wrapper">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Admin</h3>
+                            <p>Manage users, content, and system settings</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
+ 
