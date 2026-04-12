@@ -43,15 +43,13 @@
             </nav>
             <div id = "content">
                 <div class="headings">Student Applications</div>
-                <div class="text-end my-2 mx-2">
-                    <a href="" class="btn btn-primary">Explore Insights</a>
-                </div>
                 <div style="position: absolute; left: 60px; top: 285px;">
                 <div class="d-flex align-items-center">
                     <input class="form-control me-2" type="search" placeholder="Search Students">
                     <button class="btn btn-outline-primary">Search</button>
                 </div>
                 </div>
+                <br>
                 <br>
                 <table class="table text-center border">
                     <thead>
@@ -67,9 +65,9 @@
                         <th>{{student.id}}</th>
                         <td>{{student.username}}</td>
                         <td>
-                            <a href="{{ url_for('student_details', id=id)}}" class="btn btn-warning">View Details</a>
-                            <a href="{{ url_for('student_approved', id=id)}}" class="btn btn-success">Approve</a>
-                            <a href="{{ url_for('student_rejected', id=id)}}" class="btn btn-danger">Reject</a>
+                            <a href="{{ url_for('student_details', id=student.id)}}" class="btn btn-warning">View Details</a>
+                            <a href="{{ url_for('student_approved', id=student.id)}}" class="btn btn-success">Approve</a>
+                            <a href="{{ url_for('student_rejected', id=student.id)}}" class="btn btn-danger">Reject</a>
                         </td>
                         </tr>
                         {% endfor %}

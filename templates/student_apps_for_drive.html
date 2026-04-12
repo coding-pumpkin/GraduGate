@@ -31,9 +31,6 @@
         </div>
     </a>
     <div class="d-flex align-items-center ms-auto">
-        <input class="form-control me-2" type="search" placeholder="Search">
-        <button class="btn btn-outline-light me-4">Search</button>
-        <a class="text-white text-decoration-none me-3" href="{{ url_for('company_dashboard', id=id) }}">Dashboard</a>
         <a class="text-white text-decoration-none me-4" href="/home">Logout</a>
     </div>
     </nav>
@@ -58,10 +55,10 @@
                         <th>{{applicant.id}}</th>
                         <td>{{applicant.student_id}}</td>
                         <td>
-                            <a href="{{ url_for('', student_id=student_id) }}" class="btn btn-primary">Review Application</a>
-                            <a href="{{ url_for('', student_id=student_id) }}" class="btn btn-warning">Shortlist</a>
-                            <a href="{{ url_for('', student_id=student_id) }}" class="btn btn-success">Select</a>
-                            <a href="{{ url_for('', student_id=student_id) }}" class="btn btn-danger">Reject</a>
+                            <a href="{{ url_for('view_student_applications', id=applicant.student_id, drive_id=drive.id) }}" class="btn btn-primary">Review Application</a>
+                            <a href="{{ url_for('shortlisted', student_id=applicant.student_id, drive_id=drive.id) }}" class="btn btn-warning">Shortlist</a>
+                            <a href="{{ url_for('selected', student_id=applicant.student_id, drive_id=drive.id) }}" class="btn btn-success">Select</a>
+                            <a href="{{ url_for('rejected', student_id=applicant.student_id, drive_id=drive.id) }}" class="btn btn-danger">Reject</a>
 
                         </td>
                         </tr>

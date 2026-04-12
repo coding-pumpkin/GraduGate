@@ -48,7 +48,7 @@ def student_register():
             if student_email or student_name:
                 return render_template("already_exists_s.html")
             else:
-                new_user = Student(username=username, email=email, password=password, department=department, cgpa=cgpa, graduation_year=graduation_year, resume_filename = resume)
+                new_user = Student(username=username, email=email, password=password, department=department, cgpa=cgpa, graduation_year=graduation_year, resume = resume)
                 db.session.add(new_user)
                 db.session.commit()
                 return render_template("account_created.html")
@@ -69,13 +69,31 @@ def student_dashboard(student_id):
         return render_template("approval_pending.html")
     elif student.status == 'rejected':
         return render_template('approval_rejected.html')
+    elif student.status == 'blacklisted':
+        return render_template('blacklisted.html')
+
 
 # Student views Company along with its Drives
-@app.route("/view_company/<int:company_id>")
-def student_view_company(company_id):
+@app.route("/view_company/<int:student_id>/<int:company_id>")
+def student_view_company(student_id, company_id):
     company = Company.query.filter_by(id=company_id).first()
     drives = PlacementDrive.query.filter_by(company_id=company_id).all()
-    return render_template('student_view_company.html', company = company, drives = drives)
+    return render_template('student_view_company.html', company = company, drives = drives, student_id=student_id)
+
+# Student applies to drive
+@app.route("/apply/<int:student_id>/<int:drive_id>", methods=['GET'])
+def apply(student_id, drive_id):
+    app = Application(student_id=student_id, drive_id=drive_id)
+    db.session.add(app)
+    db.session.commit()
+    return render_template('applied.html')
+
+# Status checker for drive
+@app.route("/status/<int:student_id>/<int:drive_id>", methods=['GET'])
+def status(student_id, drive_id):
+    app = Application.query.filter_by(drive_id=drive_id, student_id=student_id).first()
+    stat = app.status 
+    return render_template("status.html", stat=stat)
 
 # COMPANY FUNCTIONS !!!!
 # Company Login
@@ -129,6 +147,8 @@ def company_dashboard(id):
         return render_template("approval_pending.html")
     elif company.status == 'rejected':
         return render_template('approval_rejected.html')
+    elif company.status == 'blacklisted':
+        return render_template('blacklisted.html')
 
 # Company Creates New Drive
 @app.route("/create_drive/<int:id>", methods=['GET', 'POST'])
@@ -147,14 +167,14 @@ def create_drive(id):
     return render_template("create_drive.html", id=id)
 
 # Company Views Drive Information # do design left
-@app.route("/view_drive/<int:id>/<int:drive_id>", methods=['GET', 'POST'])
-def view_drive(id, drive_id):
-    drive = PlacementDrive.query.filter_by(id=drive_id, company_id=id).first()
+@app.route("/view_drive/<int:drive_id>", methods=['GET', 'POST'])
+def view_drive(drive_id):
+    drive = PlacementDrive.query.filter_by(id=drive_id).first()
     return render_template("view_drive_application.html", drive=drive)
 
 # Company: Student Applications [View Application, Approve, Reject] for Drive
-@app.route("/drive_applications/<int:id>/<int:drive_id>", methods=['GET','POST'])
-def drive_applications(id, drive_id):
+@app.route("/student_drive_applications/<int:id>/<int:drive_id>", methods=['GET','POST'])
+def student_drive_applications(id, drive_id):
     drive = PlacementDrive.query.filter_by(id=drive_id, company_id=id).first()
     applications = Application.query.filter_by(drive_id=drive_id).all()
     return render_template("student_apps_for_drive.html", applications=applications, drive=drive, id=id)
@@ -180,16 +200,51 @@ def search_drives(id):
     return render_template('company_search_drives.html', id=id, results=results)
 
 # Company Edits Drive Info
-@app.route("/edit_drive/<int:id>/<int:drive_id>", methods=['GET','POST'])
+@app.route("/edit_drive/<int:drive_id>", methods=['GET','POST'])
+def edit_drive(drive_id):
+    drive = PlacementDrive.query.filter_by(id=drive_id).first()
+    if request.method =='POST':
+        drive.drive_name = request.form.get("drive_name")
+        drive.job_title = request.form.get("job_title")
+        drive.job_description = request.form.get("description")
+        drive.eligibility_criteria = request.form.get("criteria")
+        drive.location = request.form.get("location")
+        drive.application_deadline = date.fromisoformat(request.form.get("deadline_date"))
+        db.session.commit()   
+        return render_template("saved.html")
+    return render_template("edit_drive.html", drive=drive)
 
-# Company views eachStudent Applications
+
+# Company views each Student Applications
+@app.route("/application/<int:drive_id>/<int:id>", methods=['GET'])
+def view_student_applications(id, drive_id):
+    student = Student.query.filter_by(id=id).first()
+    application = Application.query.filter_by(student_id=id, drive_id=drive_id).first()
+    return render_template('view_student_application.html', application = application, student=student)
 
 # Company Shortlists
+@app.route("/shortlisted/<int:drive_id>/<int:student_id>", methods=['GET'])
+def shortlisted(drive_id, student_id):
+    app = Application.query.filter_by(drive_id=drive_id, student_id=student_id).first()
+    app.status = 'shortlisted'
+    db.session.commit()
+    return render_template('shortlisted.html')
 
 # Company Selects
+@app.route("/selected/<int:drive_id>/<int:student_id>", methods=['GET'])
+def selected(drive_id, student_id):
+    app = Application.query.filter_by(drive_id=drive_id, student_id=student_id).first()
+    app.status = 'selected'
+    db.session.commit()
+    return render_template('selected.html')
 
 # Company Rejects
-
+@app.route("/rejected/<int:drive_id>/<int:student_id>", methods=['GET'])
+def rejected(drive_id, student_id):
+    app = Application.query.filter_by(drive_id=drive_id, student_id=student_id).first()
+    app.status = 'rejected'
+    db.session.commit()
+    return render_template('rejected.html')
 
 # ADMIN FUNCTIONS!!!! 
 
@@ -213,7 +268,6 @@ def admin_login():
             return render_template("user_not_exist.html")
     return render_template('admin_login.html')
 
-   
 # Company Applications: Admin Dashboard
 @app.route("/company_applications", methods=['GET'])
 def company_applications():

@@ -43,15 +43,13 @@
             </nav>
             <div id = "content">
                 <div class="headings">Registered Students</div>
-                <div class="text-end my-2 mx-2">
-                    <a href="" class="btn btn-primary">Explore Insights</a>
-                </div>
                 <div style="position: absolute; left: 60px; top: 285px;">
                 <div class="d-flex align-items-center">
                     <input class="form-control me-2" type="search" placeholder="Search Students">
                     <button class="btn btn-outline-primary">Search</button>
                 </div>
                 </div>
+                <br>
                 <br>
                 <table class="table text-center border">
                     <thead>
@@ -67,8 +65,8 @@
                         <th>{{student.id}}</th>
                         <td>{{student.username}}</td>
                         <td>
-                            <a href="{{url_for('/reg_student_details', id=id)}}" class="btn btn-success">View Details</a>
-                            <a href="{{url_for('/blacklist_student', id=id)}}" class="btn btn-danger">Blacklist</a>
+                            <a href="{{url_for('reg_student_details', id=student.id)}}" class="btn btn-success">View Details</a>
+                            <a href="{{url_for('blacklist_student', id=student.id)}}" class="btn btn-danger">Blacklist</a>
                         </td>
                         </tr>
                         {% endfor %}

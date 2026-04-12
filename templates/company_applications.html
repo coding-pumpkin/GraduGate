@@ -61,9 +61,9 @@
                         <th>{{company.id}}</th>
                         <td>{{company.username}}</td>
                         <td>
-                            <a href="{{ url_for('company_details', id=id)}}" class="btn btn-warning">View Details</a>
-                            <a href="{{ url_for('company_approved', id=id)}}" class="btn btn-success">Approve</a>
-                            <a href="{{ url_for('company_rejected', id=id)}}" class="btn btn-danger">Reject</a>
+                            <a href="{{ url_for('company_details', id=company.id)}}" class="btn btn-warning">View Details</a>
+                            <a href="{{ url_for('company_approved', id=company.id)}}" class="btn btn-success">Approve</a>
+                            <a href="{{ url_for('company_rejected', id=company.id)}}" class="btn btn-danger">Reject</a>
                         </td>
                         </tr>
                         {% endfor %}

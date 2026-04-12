@@ -43,16 +43,6 @@
             </nav>
             <div id = "content">
                 <div class="headings">Organizations</div>
-                <div class="text-end my-2 mx-2">
-                    <a href="" class="btn btn-success">Edit Profile</a>
-                    <a href="" class="btn btn-warning">History</a>
-                </div>
-                <div style="position: absolute; left: 60px; top: 285px;">
-                    <form method="GET" action="" class="d-flex align-items-center">
-                    <input class="form-control me-2" type="text" placeholder="Search Company" name="query">
-                    <button class="btn btn-outline-primary">Search</button>
-                    </form>
-                </div>
                 </div>
                 <br>
                 <table class="table text-center border">
@@ -69,8 +59,8 @@
                         <th>{{company.id}}</th>
                         <td>{{company.username}}</td>
                         <td>
-                            <a href="{{url_for('student_view_company', company_id = company.id)}}" class="btn btn-primary">View Details</a>
-                        </td>
+                            <a href="{{url_for('student_view_company', student_id=student.id, company_id=company.id)}}" class="btn btn-primary">View Details</a>
+                        </td>            
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -83,7 +73,6 @@
                         <th>Application ID</th>
                         <th>Drive ID</th>
                         <th>Application Date</th>
-                        <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -92,7 +81,7 @@
                         <th>{{ap.id}}</th>
                         <td>{{ap.drive_id}}</td>
                         <td>
-                            <a href="" class="btn btn-primary">View Details</a>
+                            <a href="{{url_for('status', drive_id=ap.drive_id, student_id=student.id)}}" class="btn btn-primary">View Details</a>
                         </td>
                         </tr>
                         {% endfor %}

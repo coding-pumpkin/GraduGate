@@ -69,9 +69,9 @@
                         <td>{{drive.drive_name}}</td>
                         <td>{{drive.company_id}}</td>
                         <td>
-                            <a href="{{url_for('drive_details', id=id)}}" class="btn btn-warning">View Details</a>
-                            <a href="{{url_for('drive_approved', id=id)}}" class="btn btn-success">Approve</a>
-                            <a href="{{url_for('drive_rejected', id=id)}}" class="btn btn-danger">Reject</a>
+                            <a href="{{url_for('drive_details', id=drive.id)}}" class="btn btn-warning">View Details</a>
+                            <a href="{{url_for('drive_approved', id=drive.id)}}" class="btn btn-success">Approve</a>
+                            <a href="{{url_for('drive_rejected', id=drive.id)}}" class="btn btn-danger">Reject</a>
                         </td>
                         </tr>
                         {% endfor %}
