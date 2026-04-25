@@ -25,7 +25,8 @@ class Student(db.Model):
     cgpa = db.Column(db.Float)
     graduation_year = db.Column(db.Integer)
     resume = db.Column(db.String(200))
-    status = db.Column(db.String(20), default='pending')  
+    mobile_no = db.Column(db.Integer, nullable=False) 
+    status = db.Column(db.String(20), default='pending') 
     applications = db.relationship('Application', backref='student', lazy=True)
 
 class PlacementDrive(db.Model):

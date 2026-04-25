@@ -42,13 +42,14 @@ def student_register():
         cgpa = request.form.get("cgpa")
         graduation_year = request.form.get("graduation_year")
         resume = request.form.get("resume")
+        mobile_no = request.form.get("mobile_no")
         student_name = Student.query.filter_by(username=username).first()
         student_email = Student.query.filter_by(email=email).first()
         if password == re_pwd:
             if student_email or student_name:
                 return render_template("already_exists_s.html")
             else:
-                new_user = Student(username=username, email=email, password=password, department=department, cgpa=cgpa, graduation_year=graduation_year, resume = resume)
+                new_user = Student(username=username, email=email, password=password, department=department, cgpa=cgpa, graduation_year=graduation_year, mobile_no=mobile_no, resume = resume)
                 db.session.add(new_user)
                 db.session.commit()
                 return render_template("account_created.html")
@@ -62,8 +63,8 @@ def student_dashboard(student_id):
     student =Student.query.get(student_id) 
     if student.status == 'approved':
         student = Student.query.filter_by(id=student_id).first()
-        companies = Company.query.filter(Company.status.in_(["approved", "pending"])).all()
-        applications = Application.query.filter(Application.status.in_(["applied"])).filter_by(id=student_id).all()
+        companies = Company.query.filter(Company.status.in_(["approved"])).all()
+        applications = Application.query.filter_by(id=student_id).all()
         return render_template("student_dashboard.html", companies=companies, applications=applications, student=student)
     elif student.status == 'pending':
         return render_template("approval_pending.html")
@@ -77,7 +78,7 @@ def student_dashboard(student_id):
 @app.route("/view_company/<int:student_id>/<int:company_id>")
 def student_view_company(student_id, company_id):
     company = Company.query.filter_by(id=company_id).first()
-    drives = PlacementDrive.query.filter_by(company_id=company_id).all()
+    drives = PlacementDrive.query.filter_by(company_id=company.id, status='approved').all()
     return render_template('student_view_company.html', company = company, drives = drives, student_id=student_id)
 
 # Student applies to drive
@@ -140,7 +141,7 @@ def company_register():
 def company_dashboard(id):
     company = Company.query.get(id) 
     if company.status == 'approved':
-        drives = PlacementDrive.query.filter(PlacementDrive.status.in_(["approved", "pending"])).filter_by(company_id=id).all()
+        drives = PlacementDrive.query.filter(PlacementDrive.status.in_(["approved"])).filter_by(company_id=id).all()
         closed_drives = PlacementDrive.query.filter_by(company_id=id, status='closed').all()
         return render_template("company_dashboard.html", company_name=company.username, drives=drives, id=id, closed_drives=closed_drives)
     elif company.status == 'pending':
@@ -353,7 +354,7 @@ def registered_companies():
 def reg_company_details(id):
     company = Company.query.filter_by(id=id).first()
     if company.status == 'approved':
-        ongoing_drives = PlacementDrive.query.filter(PlacementDrive.status.in_(["approved", "pending"])).filter_by(company_id=id).all()
+        ongoing_drives = PlacementDrive.query.filter(PlacementDrive.status.in_(["approved"])).filter_by(company_id=id).all()
         closed_drives = PlacementDrive.query.filter(PlacementDrive.status.in_(["closed"])).filter_by(company_id=id).all()
         return render_template("reg_company_details.html", company=company, ongoing_drives=ongoing_drives, closed_drives=closed_drives)
 

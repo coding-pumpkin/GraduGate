@@ -63,7 +63,7 @@
                         <td>{{drive.company_id}}</td>
                         <td>
                             <a href="{{ url_for('view_drive', drive_id=drive.id) }}" class="btn btn-warning">View Details</a>
-                            <a href="" class="btn btn-success">View Applications</a>
+                            <a href="{{ url_for('student_drive_applications', id=drive.company_id, drive_id=drive.id) }}" class="btn btn-success">View Applications</a>
                         </td>
                         </tr>
                         {% endfor %}
